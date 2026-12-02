@@ -275,7 +275,7 @@ Este repositorio cuenta con guías técnicas especializadas para cada fase de la
 | 📊 **Monitorización en Vivo** | **[📖 monitorizacion_goaccess_apache.md](monitorizacion_goaccess_apache.md)** | **Dashboard GoAccess:** Análisis de logs en tiempo real vía WebSockets en el puerto 7890. |
 | 🛡️ **Alta Disponibilidad** | **[📖 grace_mode_varnish_alta_disponibilidad.md](grace_mode_varnish_alta_disponibilidad.md)** | **Grace Mode:** Tolerancia a caídas de Apache sirviendo contenido en memoria RAM (200 OK). |
 | 🧪 **Pruebas de Carga y Estrés** | **[📖 benchmark_varnish_vs_apache.md](benchmark_varnish_vs_apache.md)** | **Benchmark `ab`:** Pruebas de rendimiento con hasta 30.000 peticiones y 2.500 conexiones simultáneas. |
-| 🚀 **Balanceador con Varnish** | **[]()
+| 🚀 **Balanceador con Varnish** | **[📖 guia de balanceo entre apache y nginx.md](guia_balanceo_varnish_apache_nginx.md)** | **Balanceador:** Varnish entre Apache y Nginx. |
 
 ---
 
