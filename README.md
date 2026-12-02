@@ -277,7 +277,5 @@ Este repositorio cuenta con guías técnicas especializadas para cada fase de la
 | 🧪 **Pruebas de Carga y Estrés** | **[📖 benchmark_varnish_vs_apache.md](benchmark_varnish_vs_apache.md)** | **Benchmark `ab`:** Pruebas de rendimiento con hasta 30.000 peticiones y 2.500 conexiones simultáneas. |
 | 🚀 **Balanceador con Varnish** | **[📖 guia de balanceo entre apache y nginx.md](guia_balanceo_varnish_apache_nginx.md)** | **Balanceador:** Varnish entre Apache y Nginx. |
 | 🔐 **HaProxy seguro (HTTPS)** | **[📖 guia certificado y https.md](guia_ca_propia_haproxy_https.md)** | **Seguridad:** CA propia con HaProxy HTTPS. |
-
-guia_ca_propia_haproxy_https
 ---
 
