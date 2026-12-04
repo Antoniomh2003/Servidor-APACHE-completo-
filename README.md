@@ -43,6 +43,8 @@ El repositorio está organizado por fases progresivas. Cada guía documenta su a
 
 | Fase | Módulo | Guía | Resumen |
 | :---: | :--- | :--- | :--- |
+| **T1** | 🔬 **Anatomía de HTTP (Criterio `a`)** | **[t1_anatomia_http.md](./t1_anatomia_http.md)** | 6 pruebas `curl` reales, captura `tcpdump` (handshake TCP + keep-alive), respuestas razonadas (Host, 304, SNI, HTTP/3) y comparativa Apache vs. Nginx. |
+| **T2** | ⚙️ **Apache y Nginx: VHosts, `location` y URLs (Criterios `b, c, d`)** | **[t2_apache_nginx_vhosts_urls.md](./t2_apache_nginx_vhosts_urls.md)** | Endurecimiento `ServerTokens`/`server_tokens`, VirtualHosts por nombre y puerto, `return 444`, ejercicio `location` y mapeo de URLs. |
 | **1** | 🟠 **Base AWS + Apache + DDNS** | *(En este mismo `README.md`)* | Despliegue inicial en AWS EC2, SSH con `.pem`, Apache 2.4, dominio No-IP y HTTPS inicial con Certbot. |
 | **2** | ⚡ **Aceleración con Varnish** | **[varnish.md](./varnish.md)** | Integración de Varnish 7.7 delante de Apache (`:80` → `:8080`), cabeceras `X-Varnish`/`Age` y `varnishstat`. |
 | **3** | 🛡️ **Alta Disponibilidad** | **[grace_mode_varnish_alta_disponibilidad.md](./grace_mode_varnish_alta_disponibilidad.md)** | Sondas médicas (*probes*) y **Grace Mode** para servir la web desde RAM (`200 OK`) aunque caiga el backend. |
