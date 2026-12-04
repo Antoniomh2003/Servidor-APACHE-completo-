@@ -1,6 +1,11 @@
-# ⚖️ Guía Estética: Balanceo de Carga con Varnish entre Apache y Nginx en AWS EC2
+# ⚖️ Fase 7: Balanceo de Carga con Varnish 7.7 entre Apache y Nginx en AWS EC2
 
-Bienvenido a la guía paso a paso para convertir **Varnish Cache 7.7** en un **balanceador de carga (Load Balancer) con alta disponibilidad**, repartiendo el tráfico automáticamente mediante **Round Robin** entre **Apache 2.4** y **Nginx 1.26** en tu servidor de **Amazon Web Services (AWS)**.
+> ⬅️ [Volver al índice principal (README.md)](./README.md) · ⬅️ Anterior: [Fase 6 — Monitorización con GoAccess](./monitorizacion_goaccess_apache.md) · ➡️ Siguiente: [Fase 8 — CA Propia y HTTPS Endurecido con HAProxy](./guia_ca_propia_haproxy_https.md)
+
+Guía paso a paso para convertir **Varnish Cache 7.7** en un **balanceador de carga (Load Balancer) con alta disponibilidad**, repartiendo el tráfico automáticamente mediante **Round Robin** entre **Apache 2.4** y **Nginx 1.26** en **Amazon Web Services (AWS)**.
+
+> [!NOTE]
+> En esta fase Varnish escucha en el puerto `80`. En la siguiente ([Fase 8 — CA Propia y HAProxy](./guia_ca_propia_haproxy_https.md)), añadimos **HAProxy** en `:80` y `:443` para terminación HTTPS endurecida y movemos Varnish al puerto interno `127.0.0.1:6081`.
 
 ---
 
@@ -161,8 +166,13 @@ sub vcl_backend_response {
 }
 
 sub vcl_deliver {
-    # Cabecera informativa del balanceador
+    # Cabecera informativa del balanceador (útil en laboratorio)
     set resp.http.X-Load-Balancer = "Varnish 7.7 Round-Robin";
+
+    # En producción conviene ocultar cabeceras internas para evitar fuga de información:
+    # unset resp.http.X-Backend;
+    # unset resp.http.X-Varnish;
+    # unset resp.http.Via;
 }
 ```
 

@@ -1,7 +1,9 @@
-# 🚀 Guía de Despliegue: Varnish Cache + Apache HTTP Server en AWS EC2
+# 🚀 Fase 2: Despliegue de Varnish Cache 7.7 + Apache HTTP Server en AWS EC2
 
-> **Entorno de Despliegue:** Debian GNU/Linux 12 (Bookworm) · Apache 2.4 · Varnish 7.7 · AWS EC2  
-> **Objetivo:** Configurar Varnish como proxy inverso y acelerador HTTP en el puerto 80, delegando el backend a Apache en el puerto 8080.
+> ⬅️ [Volver al índice principal (README.md)](./README.md) · ➡️ Siguiente: [Fase 3 — Grace Mode y Alta Disponibilidad](./grace_mode_varnish_alta_disponibilidad.md)
+
+> **Entorno de Despliegue:** Debian GNU/Linux 13 (Trixie) · Apache 2.4 · Varnish 7.7 · AWS EC2  
+> **Objetivo:** Configurar Varnish como proxy inverso y acelerador HTTP en el puerto `80`, delegando el backend a Apache en el puerto `8080`. *(Nota: en la [Fase 8](./guia_ca_propia_haproxy_https.md), al añadir HAProxy delante para terminación HTTPS, Varnish pasa al puerto interno `127.0.0.1:6081`).*
 
 ---
 
@@ -140,7 +142,7 @@ Por defecto, en Debian Varnish viene asignado al puerto `6081`. Para actuar como
 
 #### 1. Editar la unidad de servicio systemd
 ```bash
-sudo nano /lib/systemd/system/varnish.service
+sudo nano /usr/lib/systemd/system/varnish.service
 ```
 
 Localiza el parámetro `ExecStart` y sustituye `-a :6081` por `-a :80`:
@@ -176,11 +178,11 @@ Debe mostrarse:
 Ejecuta dos peticiones consecutivas contra el servidor:
 
 ```bash
-# Primera petición
-curl -I http://34.235.155.68/
+# Primera petición (sustituye por la IP pública o dominio de tu instancia)
+curl -I http://<IP_PUBLICA_AWS>/
 
 # Segunda petición (1 segundo después)
-curl -I http://34.235.155.68/
+curl -I http://<IP_PUBLICA_AWS>/
 ```
 
 #### ¿Cómo interpretar la salida?
@@ -254,7 +256,7 @@ flowchart TD
 ---
 
 ### 4️⃣ Varnish no aplica el puerto 80 tras modificar `varnish.service`
-* **Causa:** Los archivos de servicio de `systemd` se cargan en memoria al arrancar el sistema. Si se modifica `/lib/systemd/system/varnish.service`, systemd seguirá ejecutando la versión en memoria con el puerto antiguo (`6081`).
+* **Causa:** Los archivos de servicio de `systemd` se cargan en memoria al arrancar el sistema. Si se modifica `/usr/lib/systemd/system/varnish.service`, systemd seguirá ejecutando la versión en memoria con el puerto antiguo (`6081`).
 * **Solución:**
   ```bash
   sudo systemctl daemon-reload

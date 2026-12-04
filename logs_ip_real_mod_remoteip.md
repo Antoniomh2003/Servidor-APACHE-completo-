@@ -1,4 +1,6 @@
-# 🕵️‍♂️ Auditoría de Seguridad: Restaurar la IP Real en Logs de Apache con `mod_remoteip`
+# 🕵️‍♂️ Fase 5: Auditoría de Seguridad — Restaurar la IP Real en Logs (`mod_remoteip`)
+
+> ⬅️ [Volver al índice principal (README.md)](./README.md) · ⬅️ Anterior: [Fase 4 — Benchmark](./benchmark_varnish_vs_apache.md) · ➡️ Siguiente: [Fase 6 — Monitorización con GoAccess](./monitorizacion_goaccess_apache.md)
 
 <p align="center">
   <img src="https://img.shields.io/badge/Apache-mod__remoteip-red?style=for-the-badge&logo=apache&logoColor=white" alt="mod_remoteip" />
@@ -57,13 +59,13 @@ sequenceDiagram
 El proxy debe insertar la cabecera HTTP estándar **`X-Forwarded-For`** con la dirección IP de origen del cliente.
 
 #### En HAProxy (`/etc/haproxy/haproxy.cfg`):
-En el bloque `frontend`, añade la directiva `option forwardfor`:
+En el bloque `defaults`, `frontend` o `backend`, añade la directiva `option forwardfor` (en nuestra [Fase 8](./guia_ca_propia_haproxy_https.md) está aplicada en `backend varnish_back`):
 ```haproxy
-frontend http_in
+frontend http_front
     bind *:80
     mode http
     option forwardfor # <-- Inyecta la cabecera X-Forwarded-For
-    default_backend apache_servers
+    default_backend varnish_back
 ```
 
 #### En Varnish Cache (`/etc/varnish/default.vcl`):
@@ -170,6 +172,11 @@ Al implementar `mod_remoteip`:
 > **Diferencia entre `RemoteIPInternalProxy` y `RemoteIPTrustedProxy`:**
 > * Utiliza **`RemoteIPInternalProxy`** para tus proxies y balanceadores locales dentro de tu red privada o en la misma máquina (`127.0.0.1`). Esta directiva descarta la IP del proxy de las cabeceras finales y no la expone.
 > * Utiliza **`RemoteIPTrustedProxy`** únicamente si recibes tráfico a través de intermediarios externos de confianza como Cloudflare o CDNs públicas.
+> * **Equivalente en Nginx (Nodo 2):** Si también deseas registrar la IP real en los logs de Nginx detrás de HAProxy/Varnish, añade en el bloque `http` o `server`:
+>   ```nginx
+>   set_real_ip_from 127.0.0.1;
+>   real_ip_header X-Forwarded-For;
+>   ```
 
 ---
 

@@ -1,6 +1,8 @@
-# 🔐 Guía Estética: CA Propia (PKI), Certificados y HTTPS Endurecido con HAProxy + Varnish
+# 🔐 Fase 8: CA Propia (PKI), Certificados y HTTPS Endurecido con HAProxy + Varnish
 
-Bienvenido a la guía completa sobre **Autoridades Certificadoras (CA)**, creación de certificados propios según estándares modernos (práctica **T4**) y despliegue de **HTTPS endurecido en HAProxy** delante de **Varnish**, **Apache** y **Nginx** en **AWS EC2**.
+> ⬅️ [Volver al índice principal (README.md)](./README.md) · ⬅️ Anterior: [Fase 7 — Balanceo con Varnish entre Apache y Nginx](./guia_balanceo_varnish_apache_nginx.md)
+
+Guía completa sobre **Autoridades Certificadoras (CA)**, emisión de certificados propios según estándares modernos y despliegue de **HTTPS endurecido en HAProxy** delante de **Varnish**, **Apache** y **Nginx** en **AWS EC2**.
 
 ---
 
@@ -223,7 +225,8 @@ echo | openssl s_client -connect 54.145.221.174:443 -tls1_3 2>&1 | grep -iE "Pro
 curl -s -I http://54.145.221.174 | head -n 5
 
 # 4. HTTPS debe devolver HSTS + HAProxy-SSL + Varnish + Apache/Nginx ✅
-curl -s -I -k https://54.145.221.174 | grep -iE "HTTP/|Server:|X-Proxy:|X-Backend:|Strict-Transport-Security:|Via:"
+# (Sin '-k' una vez instalada asir-root-ca.crt en tu sistema; añade '-k' si pruebas antes de instalarla)
+curl -s -I https://54.145.221.174 | grep -iE "HTTP/|Server:|X-Proxy:|X-Backend:|Strict-Transport-Security:|Via:"
 ```
 
 ---

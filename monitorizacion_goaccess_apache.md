@@ -1,4 +1,6 @@
-# 📊 Monitorización Web en Tiempo Real: GoAccess Dashboard para Apache y Varnish
+# 📊 Fase 6: Monitorización Web en Tiempo Real — Dashboard GoAccess
+
+> ⬅️ [Volver al índice principal (README.md)](./README.md) · ⬅️ Anterior: [Fase 5 — Logs e IP Real (`mod_remoteip`)](./logs_ip_real_mod_remoteip.md) · ➡️ Siguiente: [Fase 7 — Balanceo con Varnish entre Apache y Nginx](./guia_balanceo_varnish_apache_nginx.md)
 
 <p align="center">
   <img src="https://img.shields.io/badge/GoAccess-1.9+-orange?style=for-the-badge&logo=datadog&logoColor=white" alt="GoAccess" />
@@ -75,7 +77,10 @@ sudo goaccess /var/log/apache2/chippermeadow882_access.log \
 * **`--daemon`**: Mantiene el proceso activo en segundo plano de forma desatendida.
 
 👉 **Acceso desde el navegador:**  
-`http://IP_DEL_SERVIDOR/stats.html` *(ej. `http://172.26.23.203/stats.html`)*
+`http://<IP_O_DOMINIO>/stats.html` *(o `https://<IP_O_DOMINIO>/stats.html` tras completar la [Fase 8](./guia_ca_propia_haproxy_https.md))*
+
+> [!WARNING]
+> **Recomendación de seguridad:** En entornos de producción, protege siempre el acceso a `stats.html` mediante **autenticación HTTP Basic** (`htpasswd`) o restricción por IP para no exponer públicamente las métricas ni las rutas internas del servidor.
 
 ---
 
@@ -110,10 +115,10 @@ sudo systemctl reload varnish
 ## 🧪 6. Pruebas y Verificación en Vivo
 
 ### 🔴 Prueba A: Detección Masiva de Errores 404
-Ejecuta este bucle para enviar peticiones a rutas inexistentes:
+Ejecuta este bucle para enviar peticiones a rutas inexistentes (sustituye `<IP_DEL_SERVIDOR>` por tu IP de AWS o VirtualBox):
 ```bash
 for ruta in admin login contacto panel archivo-secreto fotos; do
-    curl -s -o /dev/null http://172.26.23.203/$ruta
+    curl -s -o /dev/null http://<IP_DEL_SERVIDOR>/$ruta
     echo "404 enviado a: /$ruta"
     sleep 1
 done
@@ -123,7 +128,7 @@ done
 ### 📈 Prueba B: Simulación de Picos de Tráfico (Bypass de Caché)
 ```bash
 for i in {1..10}; do
-    curl -s -o /dev/null -H "Cache-Control: no-cache" "http://172.26.23.203/?visita=$i"
+    curl -s -o /dev/null -H "Cache-Control: no-cache" "http://<IP_DEL_SERVIDOR>/?visita=$i"
     sleep 1
 done
 ```
@@ -144,10 +149,10 @@ done
 
 ## 🏆 8. Conclusión
 
-La combinación de **Varnish Cache + Apache + GoAccess** ofrece una solución integral de nivel corporativo:
-* **Aceleración:** Varnish absorbe el 95% del tráfico en memoria RAM a velocidad extrema.
-* **Seguridad y Auditoría:** Apache gestiona el backend y registra las incidencias.
-* **Visibilidad:** GoAccess proporciona métricas visuales en tiempo real para monitorizar ataques, errores y tráfico sin añadir latencia al servidor.
+La combinación de **Varnish Cache + Apache/Nginx + GoAccess** ofrece una solución integral de nivel corporativo:
+* **Aceleración:** Varnish absorbe la mayor parte del tráfico estático en memoria RAM a velocidad extrema.
+* **Seguridad y Auditoría:** Los backends (Apache y Nginx) registran las incidencias reales gracias a `mod_remoteip` / `real_ip`.
+* **Visibilidad:** GoAccess proporciona métricas visuales en tiempo real para monitorizar ataques, errores y tráfico sin añadir latencia al servidor. *(Para analizar también el tráfico de Nginx basta con apuntar GoAccess a `/var/log/nginx/access.log`).*
 
 ---
 *Práctica de Administración de Sistemas y Servicios Web — 2º ASIR.*

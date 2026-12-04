@@ -1,4 +1,6 @@
-# 📊 Benchmark de Rendimiento Web: Apache HTTP Server vs. Varnish Cache 7.7
+# 📊 Fase 4: Benchmark de Rendimiento Web — Apache HTTP Server vs. Varnish Cache 7.7
+
+> ⬅️ [Volver al índice principal (README.md)](./README.md) · ⬅️ Anterior: [Fase 3 — Grace Mode](./grace_mode_varnish_alta_disponibilidad.md) · ➡️ Siguiente: [Fase 5 — Logs e IP Real (`mod_remoteip`)](./logs_ip_real_mod_remoteip.md)
 
 <p align="center">
   <img src="https://img.shields.io/badge/Apache-2.4.71-red?style=for-the-badge&logo=apache&logoColor=white" alt="Apache 2.4" />
@@ -47,7 +49,7 @@ flowchart LR
 
 | Componente | Máquina A: Servidor Apache (AWS) | Máquina B: Varnish Cache (VirtualBox) |
 | :--- | :--- | :--- |
-| **Sistema Operativo** | Debian GNU/Linux 12 (Bookworm) | Debian GNU/Linux 13 (Trixie) |
+| **Sistema Operativo** | Debian GNU/Linux 13 (Trixie) | Debian GNU/Linux 13 (Trixie) |
 | **Ubicación** | AWS Cloud (us-east-1, Virginia) | VirtualBox (Red Local Adaptador Puente) |
 | **Software Web** | Apache HTTP Server 2.4.71 | Varnish Cache 7.7 |
 | **Protocolo & Puerto** | HTTPS / Puerto 443 (TLSv1.3) | HTTP / Puerto 80 |
@@ -218,9 +220,14 @@ La arquitectura recomendada en la industria es el modelo de **3 capas**:
                        │  HTTP interno (Solo en MISS)
                        ▼
 ┌──────────────────────────────────────────────┐
-│ 🖥️ Cluster Apache (Servidores de Backend)    │  <-- Solo procesa peticiones dinámicas
+│ 🖥️ Cluster Web (Apache :8080 + Nginx :8081)  │  <-- Solo procesa peticiones dinámicas / MISS
 └──────────────────────────────────────────────┘
 ```
+
+> [!TIP]
+> Esta arquitectura exacta de **3 capas** está desplegada paso a paso en las fases finales de este repositorio:
+> * ⚖️ [Fase 7 — Balanceo con Varnish entre Apache y Nginx](./guia_balanceo_varnish_apache_nginx.md)
+> * 🔐 [Fase 8 — CA Propia y HTTPS Endurecido con HAProxy](./guia_ca_propia_haproxy_https.md)
 
 ---
 *Documento elaborado para el módulo de Administración de Sistemas Operativos / Servicios en Red (2º ASIR).*

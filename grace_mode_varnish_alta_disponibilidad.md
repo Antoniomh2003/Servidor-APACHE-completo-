@@ -1,4 +1,6 @@
-# 🛡️ Alta Disponibilidad Web: Grace Mode y Health Checks en Varnish Cache 7.7
+# 🛡️ Fase 3: Alta Disponibilidad Web — Grace Mode y Health Checks en Varnish Cache 7.7
+
+> ⬅️ [Volver al índice principal (README.md)](./README.md) · ⬅️ Anterior: [Fase 2 — Varnish Cache](./varnish.md) · ➡️ Siguiente: [Fase 4 — Benchmark Apache vs. Varnish](./benchmark_varnish_vs_apache.md)
 
 <p align="center">
   <img src="https://img.shields.io/badge/Varnish-7.7_Grace_Mode-blue?style=for-the-badge&logo=fastly&logoColor=white" alt="Varnish Grace Mode" />
@@ -23,6 +25,9 @@ El **Grace Mode (*Modo de Gracia*)** es una funcionalidad avanzada de **Varnish 
 ---
 
 ## 🔄 2. Arquitectura y Ciclo de Vida: Escenario Normal vs. Catástrofe
+
+> [!NOTE]
+> El siguiente diagrama muestra la configuración de la **Fase 3** (Varnish en `:80` con Apache en `:8080`). En las fases finales del proyecto ([Fase 7](./guia_balanceo_varnish_apache_nginx.md) y [Fase 8](./guia_ca_propia_haproxy_https.md)), este mismo *Grace Mode* se mantiene activo con **HAProxy** en `:443` y **Varnish** balanceando entre Apache (`:8080`) y Nginx (`:8081`).
 
 ```mermaid
 sequenceDiagram
