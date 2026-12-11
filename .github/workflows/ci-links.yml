@@ -1,0 +1,32 @@
+name: CI - Enlaces e Imágenes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Revisión semanal (lunes a las 08:00 UTC) para detectar enlaces externos rotos
+    - cron: "0 8 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check-links:
+    name: Comprobar enlaces e imágenes
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Validar enlaces Markdown y rutas de imágenes
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --config .lychee.toml "**/*.md"
+          fail: true
